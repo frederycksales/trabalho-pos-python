@@ -11,14 +11,22 @@ def main():
     args = parser.parse_args()
 
     logger = setup_logger()
+    
+    print(f"\n🚀 Iniciando backup...")
+    print(f"   📁 Origem: {args.source}")
+    print(f"   📂 Destino: {args.destination}")
+    
     logger.info(f"Iniciando backup de {args.source} para {args.destination}")
 
     try:
         backup_path = do_backup(args.source, args.destination)
         logger.info(f"Backup concluído com sucesso em {backup_path}")
+        print(f"\n✅ Backup concluído com sucesso!")
+        print(f"   💾 Salvo em: {backup_path}\n")
         return 0
     except Exception as e:
         logger.error(f"Erro durante o backup: {e}")
+        print(f"\n❌ Erro durante o backup: {e}\n")
         return 1
 
 if __name__ == "__main__":

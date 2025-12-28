@@ -57,10 +57,18 @@ def _copy_source(source, backup_path):
 
 def do_backup(source, destination):
     """Orquestra o processo de backup: valida, gera caminho e copia."""
+    print("   🔍 Validando origem...")
     _validate_source(source)
-    _validate_destination(destination, _get_size(source))
+    
+    size = _get_size(source)
+    print(f"   📊 Tamanho: {size / 1024:.2f} KB")
+    
+    print("   🔍 Validando destino...")
+    _validate_destination(destination, size)
+    
     backup_path = _generate_backup_path(source, destination)
-
+    
+    print("   📋 Copiando arquivos...")
     try:
         _copy_source(source, backup_path)
         return backup_path
